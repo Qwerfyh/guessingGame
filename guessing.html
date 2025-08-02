@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guessing Game</title>
+</head>
+<style>
+   body {
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 50px;}
+
+      input[type="text"] {
+         padding: 10px;
+         width: 200px;
+         margin-bottom: 20px;
+      }
+      button {
+         padding: 10px 20px;
+         background-color: #4CAF50;
+         color: white;
+         border: none;
+         cursor: pointer;
+      }
+
+         
+      button:hover {
+         background-color: #45a049;
+      }
+      h2, h3 {
+         color: #333;
+      }
+      #displayResult, #displayAttempts, #displaypreviousGuess {
+         margin-top: 20px;
+         font-size: 1.2em;
+      }
+      #displayResult {
+         color: #d9534f;
+      }
+      #displayAttempts {
+         color: #5bc0de;
+      }
+      #displaypreviousGuess {
+         color: #5cb85c;
+      }
+
+      input:invalid {
+         border: 2px solid red;
+      }
+      input:valid {
+         border: 2px solid green;
+      }
+      input:focus {
+         outline: none;
+         border-color: #4CAF50;
+      }
+      input::placeholder {
+         color: #888;
+         font-style: italic;
+      }
+      button:disabled {
+         background-color: #ccc;
+         cursor: not-allowed;
+      }
+      button:disabled:hover {
+         background-color: #ccc;
+      }
+      @media (max-width: 600px) {
+         body {
+            padding: 20px;
+         }
+         input[type="text"] {
+            width: 100%;
+         }
+         button {
+            width: 100%;
+            margin-top: 10px;
+         }
+      }
+      @media (prefers-color-scheme: dark) {
+         body {
+            background-color: #333;
+            color: #f0f0f0;
+         }
+         input[type="text"], button {
+            background-color: #555;
+            color: #f0f0f0;
+         }
+         button:hover {
+            background-color: #666;
+         }
+         h2, h3 {
+            color: #f0f0f0;
+         }
+      }
+      @media (prefers-color-scheme: light) {
+         body {
+            background-color: #f0f0f0;
+            color: #333;
+         }
+         input[type="text"], button {
+            background-color: #fff;
+            color: #333;
+         }
+         button:hover {
+            background-color: #e0e0e0;
+         }
+         h2, h3 {
+            color: #333;
+         }
+      }
+      @media (hover: hover) {
+         button:hover {
+            background-color: #45a049;
+         }
+      }
+      @media (hover: none) {
+         button:hover {
+            background-color: #4CAF50;
+         }
+      }
+      @media (max-width: 400px) {
+         input[type="text"] {
+            width: 100%;
+            font-size: 1em;
+         }
+         button {
+            width: 100%;
+            font-size: 1em;
+         }
+         h2, h3 {
+            font-size: 1.2em;
+         }
+      }
+      @media (min-width: 1200px) {
+         body {
+            padding: 100px;
+         }
+         input[type="text"] {
+            width: 300px;
+         }
+         button {
+            width: 200px;
+         }
+         h2, h3 {
+            font-size: 1.5em;
+         }
+      }
+      @media (min-width: 768px) and (max-width: 1199px) {
+         body {
+            padding: 50px;
+         }
+         input[type="text"] {
+            width: 250px;
+         }
+         button {
+            width: 150px;
+         }
+         h2, h3 {
+            font-size: 1.3em;
+         }
+      }
+      @media (max-width: 768px) {
+         body {
+            padding: 30px;
+         }
+         input[type="text"] {
+            width: 200px;
+         }
+         button {
+            width: 120px;
+         }
+         h2, h3 {
+            font-size: 1.1em;
+         }
+      }
+      
+</style>
+ <body>
+     <input type="text" placeholder="guess a number" id="userGuess" required>
+     <button onclick="guessGame()">Enter your guess</button>
+     <h2 id="displayResult"></h2>
+     <h3 id="displayAttempts"></h3>
+     <h3 id="displaypreviousGuess"></h3>
+     <button onclick="resetGame()">reset</button>
+
+     <script>
+        // creating computer's guess
+        let computerGuess = Math.floor(Math.random() *100);
+        console.log(computerGuess);
+        let attempts = 0;
+      
+
+           
+        let previousGuesses = [];
+
+        function guessGame(){
+            let userGuess = parseInt(document.getElementById('userGuess').value);
+           
+             attempts++;
+             document.getElementById('displayAttempts').innerHTML = 'Attempts:' +attempts;
+             console.log(attempts);
+             if (attempts === 10) {
+                alert('GameOver')
+             }
+            let score = 0;
+             if (userGuess === computerGuess) {
+                document.getElementById('displayResult').innerHTML ='you have sucessfully guessed the number';
+                score++;
+             } else if (userGuess < computerGuess) {
+               document.getElementById('displayResult').innerHTML ='too low!!';
+             }else{
+                document.getElementById('displayResult').innerHTML ='too high!!';
+             }
+ 
+               const guess = Number(document.getElementById('userGuess').value);
+  previousGuesses.push(guess);
+
+  document.getElementById('displaypreviousGuess').innerHTML ='Previous guesses: ' + previousGuesses.join(', ');
+
+   document.getElementById('userGuess').value='';
+
+             
+        }
+       
+        function resetGame(){
+          let computerGuess = Math.floor(Math.random() *100);
+        console.log(computerGuess);
+        let attempts = 0;
+        document.getElementById('displayAttempts').innerHTML = '';
+        document.getElementById('displayResult').innerHTML = '';
+        document.getElementById('displaypreviousGuess').innerHTML = ''
+              
+         
+      }
+
+        
+     </script>
+ </body>
+</html>
